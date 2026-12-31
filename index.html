@@ -97,6 +97,42 @@ button{cursor:pointer;touch-action:manipulation}
 .bar{position:sticky;bottom:0;margin:auto -16px -24px;padding:12px 16px max(14px,env(safe-area-inset-bottom));background:var(--sun);border-top:4px solid var(--ink);z-index:5}
 .p1{--side:var(--red)}.p2{--side:var(--blue)}
 
+.seal img,.slot img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;position:absolute;inset:0}.slot{position:relative;overflow:hidden}
+.set .fic{justify-content:center;font-weight:800}.fic{display:grid;place-items:center;text-align:center;cursor:pointer;position:relative;overflow:hidden}.fic input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.fic:focus-within{outline:4px solid var(--blue);outline-offset:3px}
+.apercu{display:grid;justify-items:center}.apercu .card{width:170px}
+.dex button.card{cursor:pointer}
+
+/* Révélation du tier */
+.rev{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:#100d14;cursor:pointer;outline:0;animation:fond .15s both;--k:0}
+.rev>*{grid-area:1/1}.rev canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.n0{background:var(--tc)}.n1.go{background:#08224d}.n2.go{background:#1c0838}.n3.go{background:#3a1500}.n4.go{background:#4a040a}.n5.go{background:#2a2160}
+.lueur{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,var(--l),transparent 62%);opacity:calc(.35 + var(--k)*.1)}.n5.go .lueur{opacity:1;background:radial-gradient(circle at 50% 46%,#fff 0 12%,#ffffffb0 30%,transparent 58%)}
+.scene{display:grid;justify-items:center;gap:24px;position:relative;width:min(56vw,250px)}.n5 .scene{width:min(48vw,250px)}
+.pivot{width:100%;position:relative}.pivot .card{width:100%}.scene .seal{font-size:clamp(76px,23vw,130px)}
+.n0 .card{animation:tombe .45s cubic-bezier(.2,1.5,.4,1) both}
+.dos{position:absolute;inset:0;border:4px solid var(--ink);border-radius:6px;display:grid;place-items:center;font:400 54px/1 Dela,sans-serif;color:var(--ink);background:radial-gradient(circle,var(--sun2) 2.2px,transparent 2.6px) 0 0/14px 14px,var(--sun);box-shadow:0 0 0 5px var(--l)}
+.rev:not(.go):not(.n0) .card{visibility:hidden}.go .dos{display:none}
+.bat{animation:bat .25s linear}.go .pivot{animation:retourne .42s cubic-bezier(.2,1.4,.4,1) both}
+.scene strong{font:400 clamp(38px,12vw,68px)/1 Dela,sans-serif;color:var(--tt);text-shadow:4px 4px 0 #000a;white-space:nowrap}
+.rev:not(.go):not(.n0) strong{visibility:hidden}.n0 strong,.go strong{animation:tampon .3s ease-out .25s both}
+.n1 .card{box-shadow:0 0 0 5px #6db8ff}.n2 .card{box-shadow:0 0 0 5px #b57bff}.n3 .card{box-shadow:0 0 0 6px #ffd21f}.n4 .card{box-shadow:0 0 0 6px #ff2a35}.n5 .card{box-shadow:0 0 0 6px #fff}
+.n3 strong{color:#ffd84a}.n5 .scene strong{color:#fff;text-shadow:3px 0 0 #ff5d8f,-3px 0 0 #45c8ff,0 4px 0 #17130e}
+.onde{position:absolute;width:40vmin;height:40vmin;border:12px solid var(--l);border-radius:50%;opacity:0}.go .onde{animation:onde .9s ease-out both}.go .onde.deux{animation-delay:.22s}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0}.go .flash{animation:flash .55s both}
+.n3.go .scene,.n4.go .scene,.n5.go .scene{animation:secoue .5s linear}
+.n5 .lueur{z-index:1}.n5 .ailes,.n5 canvas,.n5 .scene,.n5 .flash{z-index:2}.arc{position:absolute;width:210vmin;height:210vmin;border-radius:50%;opacity:0;background:conic-gradient(#ff5d6c,#ffb44a,#fff36b,#66e58a,#4cc9ff,#8f7bff,#ff6bd6,#ff5d6c);-webkit-mask:radial-gradient(closest-side,#0000 22%,#000 46%,#0006 66%,#0000 92%);mask:radial-gradient(closest-side,#0000 22%,#000 46%,#0006 66%,#0000 92%)}
+.go .arc{opacity:.85;animation:fond .5s both,sp 16s linear infinite}
+.ailes{position:absolute;left:50%;top:47%;width:0;height:0;visibility:hidden}.go .ailes{visibility:visible}
+.ailes>div{position:absolute;width:0;height:0;animation:bats 1.5s ease-in-out 1s infinite alternate}.ailes>div+div{scale:-1 1}
+.ailes svg{position:absolute;width:min(12.4px,2.15vw);height:min(12.4px,2.15vw);left:0;top:0;overflow:visible;transform:rotate(-6deg) translate(3px,2px)}
+.pl{stroke:#7486cf;stroke-width:1.8;transform-origin:0 0;transform:rotate(var(--r))}.go .pl{animation:plume .75s cubic-bezier(.2,1.35,.4,1) var(--d) both}
+@keyframes plume{from{transform:rotate(100deg) scale(.15)}}@keyframes bats{to{transform:rotate(-5deg)}}
+@keyframes bat{25%{transform:translate(-5px,3px) scale(1.05)}50%{transform:translate(5px,-3px) scale(1.07)}75%{transform:translate(-3px,-2px) scale(1.03)}}
+@keyframes retourne{from{transform:perspective(900px) rotateY(100deg) scale(1.35)}}
+@keyframes fond{from{opacity:0}}@keyframes tombe{from{transform:scale(.2) rotate(-14deg);opacity:0}}@keyframes tampon{from{transform:scale(2.6);opacity:0}}
+@keyframes onde{from{transform:scale(.2);opacity:1}to{transform:scale(4.5);opacity:0}}
+@keyframes flash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}@keyframes secoue{15%{transform:translate(-12px,8px)}30%{transform:translate(11px,-9px)}50%{transform:translate(-8px,-5px)}70%{transform:translate(6px,5px)}85%{transform:translate(-3px,2px)}}
+
 /* Duel */
 .arena{position:relative;border:4px solid var(--ink);background:var(--red);overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,8vw,110px);padding:22px clamp(12px,6vw,80px)}
 .arena::before{content:"";position:absolute;inset:0;background:var(--blue);clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%);z-index:-2}
@@ -155,7 +191,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 .spin{width:130px;height:130px;animation:sp 1.6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font-weight:600;z-index:20;width:max-content;max-width:90vw}
 ol{margin:0;padding-left:22px;display:grid;gap:8px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.onde,.flash{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -165,268 +201,268 @@ ol{margin:0;padding-left:22px;display:grid;gap:8px}
 // Univers et personnages. Format d'une ligne : Nom|note sur 100|kanji|atout
 // Le tier est calculé à partir de la note (voir TIERS).
 const TIERS = [
-  { k: 'Divin', min: 95, c: '#17130e', t: '#ffd21f' },
-  { k: 'Mythic', min: 88, c: '#c4121f' },
-  { k: 'Légendaire', min: 78, c: '#b34700' },
-  { k: 'Epic', min: 65, c: '#7a1fd1' },
-  { k: 'Rare', min: 45, c: '#1b5fc0' },
+  { k: 'Divin', min: 90, c: '#17130e', t: '#ffd21f' },
+  { k: 'Mythic', min: 75, c: '#c4121f' },
+  { k: 'Légendaire', min: 60, c: '#b34700' },
+  { k: 'Epic', min: 45, c: '#7a1fd1' },
+  { k: 'Rare', min: 35, c: '#1b5fc0' },
   { k: 'Commun', min: 0, c: '#5b5750' }
 ];
 
 const UNIVERS = [
-  ['db', 'Dragon Ball', '#d9480f', `Beerus|99.9|破|Dieu de la Destruction
-Vegetto|99.7|合|Fusion Potara
-Son Goku|94.2|空|Kamehameha
-Broly|93.9|暴|Super Saiyan légendaire
-Zamasu fusionné|98.5|神|Corps immortel
-Vegeta|93.7|王|Final Flash
-Son Gohan|85.0|怒|Potentiel caché
-Freezer|84.5|帝|Tyran de l'espace
-Majin Buu|77.1|菓|Régénération totale
-Cell|63.0|完|Être parfait
-Trunks|86.1|剣|Épée du futur
-Piccolo|75.3|魔|Makankosappo
-Krilin|39.4|円|Kienzan
-Mr. Satan|21.4|星|Bluff de champion`],
-  ['op', 'One Piece', '#b3261e', `Imu|97.9|虚|Trône vide
-Gol D. Roger|97.4|海|Roi des Pirates
-Monkey D. Luffy|85.6|麦|Gear et haki des rois
-Shanks|96.9|覇|Haki écrasant
-Barbe Blanche|93.1|震|Tremblements de terre
-Barbe Noire|92.6|闇|Fruit des ténèbres
-Kaido|84.3|龍|Créature la plus forte
-Dracule Mihawk|94.1|鷹|Meilleur épéiste du monde
-Roronoa Zoro|75.8|刀|Style à trois sabres
-Trafalgar Law|91.8|手|Room et chirurgie
-Sanji|74.4|脚|Jambe du diable
-Portgas D. Ace|57.5|火|Poing ardent
-Nami|58.3|天|Maîtrise du climat
-Tony Tony Chopper|37.5|医|Rumble Ball
-Usopp|33.3|狙|Tireur d'élite
-Baggy|44.0|化|Corps fragmenté`],
-  ['na', 'Naruto', '#c2570c', `Naruto Uzumaki|93.4|渦|Mode Ermite et Kurama
-Madara Uchiha|97.0|斑|Susanoo parfait
-Sasuke Uchiha|85.1|雷|Chidori et Rinnegan
-Itachi Uchiha|90.0|烏|Maître du genjutsu
-Kakashi Hatake|87.0|写|Ninja copieur
-Jiraya|76.4|蛙|Ermite des crapauds
-Gaara|61.3|砂|Défense de sable
-Sakura Haruno|32.1|桜|Force du Byakugô
-Rock Lee|37.6|蓮|Huit portes
-Hinata Hyuga|33.7|柔|Poing souple`],
-  ['bl', 'Bleach', '#1f2a44', `Yhwach|98.8|滅|The Almighty
-Sosuke Aizen|97.6|鏡|Hypnose absolue
-Ichibei Hyosube|97.1|筆|Pouvoir des noms
-Genryusai Yamamoto|93.2|炎|Ryujin Jakka
-Ichigo Kurosaki|96.2|月|Getsuga Tensho
-Gerard Valkyrie|92.4|奇|The Miracle
-Lille Barro|94.8|貫|Tir qui transperce tout
-Oetsu Nimaiya|96.7|刃|Créateur des zanpakuto
-Shunsui Kyoraku|86.8|笠|Jeux d'ombres
-Pernida Parnkgjas|86.7|左|Contrôle des nerfs
-Kenpachi Zaraki|93.0|戦|Soif de combat
-Askin Nakk Le Vaar|92.5|毒|Dose mortelle
-Coyote Stark|75.1|狼|Meute de loups
-Uryu Ishida|90.8|弓|Archer quincy
-Yoruichi Shihoin|90.5|瞬|Déesse de l'éclair
-Kisuke Urahara|95.6|策|Plan pour tout
-Grimmjow Jaggerjack|84.4|豹|Panthère destructrice
-Nelliel Tu Odelschwanck|84.2|槍|Lance de Gamuza
-Byakuya Kuchiki|73.4|散|Mille lames de cerisier
-Shinji Hirako|77.2|逆|Monde inversé
-Toshiro Hitsugaya|89.6|氷|Dragon de glace
-Rukia Kuchiki|74.3|雪|Zanpakuto des neiges
-Renji Abarai|74.1|蛇|Sabre serpent
-Orihime Inoue|95.3|盾|Bouclier du rejet
-Kon|8.0|綿|Peluche courageuse`],
-  ['ds', 'Demon Slayer', '#0f7a63', `Muzan Kibutsuji|88.0|鬼|Roi des démons
-Kokushibo|89.3|月|Souffle de la lune
-Kyojuro Rengoku|80.0|炎|Souffle de la flamme
-Giyu Tomioka|78.5|水|Onzième forme de l'eau
-Tengen Uzui|81.5|音|Souffle du son
-Tanjiro Kamado|75.4|日|Danse du dieu du feu
-Nezuko Kamado|73.0|竹|Sang explosif
-Shinobu Kocho|80.4|蝶|Poison de glycine
-Zenitsu Agatsuma|70.6|眠|Éclair foudroyant
-Inosuke Hashibira|69.0|猪|Souffle de la bête`],
-  ['jj', 'Jujutsu Kaisen', '#3b2a8c', `Ryomen Sukuna|92.7|呪|Roi des fléaux
-Satoru Gojo|95.8|無|L'Infini
-Maki Zenin|83.6|武|Maîtresse d'armes
-Yuji Itadori|88.8|拳|Rayon noir
-Mahito|74.6|魂|Transfiguration
-Kento Nanami|32.8|七|Ratio 7:3
-Megumi Fushiguro|73.2|影|Dix ombres
-Toge Inumaki|60.4|言|Parole maudite
-Nobara Kugisaki|35.6|釘|Clous et poupée
-Panda|30.9|熊|Trois noyaux`],
-  ['mh', 'My Hero Academia', '#14734a', `All Might|91.0|勝|Symbole de la paix
-Tomura Shigaraki|90.6|崩|Désintégration
-Izuku Midoriya|90.3|志|One For All
-Endeavor|85.7|焔|Flammes de l'enfer
-Katsuki Bakugo|84.6|爆|Explosion
-Shoto Todoroki|88.9|半|Glace et feu
-Fumikage Tokoyami|58.4|鴉|Dark Shadow
-Eraser Head|66.0|消|Efface les Alters
-Tenya Iida|42.5|速|Moteurs aux mollets
-Ochaco Uraraka|41.3|浮|Gravité zéro`],
-  ['sn', "L'Attaque des Titans", '#6b4a2b', `Eren Jäger|89.5|進|Titan assaillant
-Sieg Jäger|81.8|獣|Titan bestial
-Reiner Braun|74.5|鎧|Titan cuirassé
-Annie Leonhart|73.6|晶|Titan féminin
-Levi Ackerman|88.7|翼|Soldat le plus fort
-Mikasa Ackerman|91.5|守|Instinct Ackerman
-Armin Arlert|52.0|海|Fin stratège
-Erwin Smith|47.0|心|Commandant né
-Hansi Zoé|31.0|知|Experte des Titans
-Sasha Braus|38.0|芋|Archère affamée`],
-  ['hh', 'Hunter × Hunter', '#2b7a1f', `Meruem|93.3|蟻|Roi des fourmis
-Isaac Netero|84.0|祈|Bodhisattva aux cent mains
-Neferpitou|85.3|猫|Garde royale
-Chrollo Lucilfer|95.4|盗|Voleur de pouvoirs
-Hisoka|80.8|札|Bungee Gum
-Kurapika|73.1|鎖|Chaînes du jugement
-Killua Zoldyck|81.6|電|Vitesse de l'éclair
-Gon Freecss|76.0|釣|Jajanken
-Biscuit Krueger|40.3|宝|Force dissimulée
-Leolio|31.5|鞄|Poing à distance`],
-  ['op1', 'One Punch Man', '#a31621', `Saitama|100|一|Un seul coup de poing
-Garou|94.3|狼|Chasseur de héros
-Boros|93.6|宙|Conquérant de l'univers
-Tatsumaki|75.5|巻|Tornade psychique
-Genos|75.6|機|Cyborg démoniaque
-Bang|60.9|流|Poing de l'eau qui coule
-Sonic|62.3|忍|Ninja supersonique
-Fubuki|35.8|吹|Blizzard infernal
-Mumen Rider|29.0|輪|Justice à vélo
-King|12.0|運|Réputation terrifiante`],
-  ['fm', 'Fullmetal Alchemist', '#8c1c13', `Père|86.5|父|Alchimie sans limite
-Roy Mustang|79.2|火|Claquement de flammes
-King Bradley|88.4|眼|Œil ultime
-Edward Elric|72.8|錬|Alchimie sans cercle
-Alphonse Elric|60.5|鎧|Armure vivante
-Scar|79.6|傷|Bras destructeur
-Envy|67.4|妬|Métamorphose
-Alex Louis Armstrong|42.8|筋|Muscles ancestraux
-Riza Hawkeye|42.0|銃|Œil de faucon
-Winry Rockbell|14.0|工|Mécanicienne de génie`],
-  ['dn', 'Death Note', '#2b2b30', `Ryuk|80.1|死|Dieu de la mort
-Light Yagami|35.2|夜|Carnet mortel
-L|33.0|謎|Meilleur détective`],
-  ['ft', 'Fairy Tail', '#b0304f', `Zeleph|96.6|黒|Magie noire
-Natsu Dragneel|88.3|竜|Chasseur de dragons
-Erza Scarlett|89.4|緋|Armures magiques
-Jellal Fernandes|89.2|流|Magie céleste
-Grey Fullbuster|81.2|凍|Création de glace
-Gajil Redfox|80.2|鉄|Dragon d'acier
-Jubia Lokser|74.2|雨|Corps d'eau
-Wendy Marvel|61.1|風|Dragon céleste
-Lucy Heartfilia|68.6|鍵|Clés célestes
-Happy|19.0|魚|Chat volant`],
-  ['bc', 'Black Clover', '#20232a', `Julius Novachrono|96.4|時|Magie du temps
-Asta|84.1|反|Anti-magie
-Yuno|90.7|葉|Magie du vent
-Mereoleona Vermillion|90.9|獅|Lionne indomptable
-Yami Sukehiro|91.1|闇|Magie des ténèbres
-Noelle Silva|82.3|銀|Dragon des mers
-Charmy Pappitson|63.2|羊|Moutons cuisiniers
-Luck Voltia|75.7|雷|Berserker joyeux
-Vanessa Enoteca|59.1|糸|Fil du destin
-Magna Swing|58.2|火|Boule de feu`],
-  ['cm', 'Chainsaw Man', '#b8430a', `Makima|91.4|支|Emprise totale
-Pochita|60.1|犬|Cœur de tronçonneuse
-Denji|79.9|鋸|Homme-tronçonneuse
-Reze|81.3|弾|Femme-bombe
-Power|68.2|血|Armes de sang
-Kishibe|67.1|狩|Chasseur vétéran
-Angel|78.6|羽|Vole la durée de vie
-Aki Hayakawa|41.6|狐|Pacte du renard
-Himeno|33.9|幽|Main fantôme
-Kobeni|40.0|泣|Esquive panique`],
-  ['sl', 'Solo Leveling', '#2541a8', `Sung Jinwoo|96.3|影|Monarque des ombres
-Thomas Andre|89.1|巨|Le Goliath
-Beru|87.9|蟻|Roi fourmi
-Igris|84.8|騎|Chevalier écarlate
-Go Gunhee|74.8|長|Président des chasseurs
-Cha Hae-in|91.2|舞|Danse de l'épée
-Choi Jong-in|75.2|炎|Chasseur ultime
-Baek Yoonho|62.0|虎|Tigre blanc
-Yoo Jinho|32.0|盾|Allié fidèle
-Sung Jinah|9.0|妹|Petite sœur en or`],
-  ['jo', "JoJo's Bizarre Adventure", '#7b2d8e', `Giorno Giovanna|91.9|金|Gold Experience
-Dio Brando|89.8|世|The World
-Jotaro Kujo|96.5|星|Star Platinum
-Josuke Higashikata|81.4|直|Crazy Diamond
-Joseph Joestar|73.3|波|Onde et ruse
-Jean Pierre Polnareff|72.2|剣|Silver Chariot
-Jonathan Joestar|60.8|紳|Onde du gentleman
-Noriaki Kakyoin|70.4|緑|Emerald Splash
-Iggy|57.6|砂|The Fool
-Robert E. O. Speedwagon|23.0|友|Ami inébranlable`],
-  ['sd', 'Seven Deadly Sins', '#9c2f10', `Escanor|96.8|陽|Orgueil du soleil
-Meliodas|92.8|憤|Full Counter
-Zeldris|84.9|冥|Prince des démons
-Merlin|88.1|術|Magie infinie
-Ban|86.2|狐|Immortel
-King|76.2|槍|Lance Chastiefol
-Elizabeth Liones|88.6|癒|Pouvoir de guérison
-Diane|63.9|地|Force de géante
-Gowther|62.2|操|Manipule les esprits
-Hawk|24.0|豚|Chevalier des restes`],
-  ['tg', 'Tokyo Ghoul', '#4a1530', `Kisho Arima|82.9|白|Dieu de la mort du CCG
-Ken Kaneki|81.7|喰|Goule borgne
-Toka Kirishima|66.3|兎|Lapin noir`],
-  ['ff', 'Fire Force', '#c03a00', `Benimaru Shinmon|95.7|紅|Double génération
-Shinra Kusakabe|88.5|足|Pas du diable
-Arthur Boyle|90.1|騎|Excalibur de plasma
-Sho Kusakabe|86.6|停|Arrêt du temps
-Joker|74.9|札|Cartes explosives
-Maki Oze|57.4|踊|Flammes dansantes
-Takehisa Hinawa|63.3|銃|Balles contrôlées
-Akitaru Obi|61.5|隊|Capitaine sans pouvoir
-Tamaki Kotatsu|68.1|猫|Flammes de chat
-Iris|67.2|祈|Prière apaisante`],
-  ['sa', 'Sword Art Online', '#24506b', `Alice Synthesis Thirty|75.9|金|Olivier odorant
-Kirito|73.7|黒|Double lame
-Asuna Yuuki|69.1|閃|L'Éclair`],
-  ['ss', 'Saint Seiya', '#1a4b9b', `Hadès|98.2|冥|Dieu des Enfers
-Poséidon|95.9|海|Empereur des mers
-Rhadamanthe|86.3|翼|Juge des Enfers, la Wyvern
-Shaka|86.0|仏|Homme le plus proche des dieux
-Athéna|96.1|神|Cosmos divin
-Kanon|91.3|幻|Triangle d'or
-Saga|75.0|双|Explosion galactique
-Minos|85.5|糸|Juge des Enfers, le Griffon
-Éaque|85.4|鳥|Juge des Enfers, le Garuda
-Ikki|90.2|鳳|Vol du Phénix
-Seiya|89.9|馬|Météores de Pégase
-Aiolia|58.0|獅|Éclair du Lion
-Shiryu|77.0|龍|Colère du Dragon
-Shun|76.9|鎖|Chaîne d'Andromède
-Mu|86.9|羊|Mur de cristal
-Hyoga|76.6|氷|Poussière de diamant`],
-  ['fr', 'Frieren', '#5a6f1d', `Frieren|90.4|葬|Tueuse de démons
-Fern|79.4|紫|Zoltraak éclair
-Stark|77.7|斧|Hache de guerre`],
-  ['te', 'Tensura', '#1c7fa6', `Rimuru Tempest|99.6|魔|Slime dévoreur
-Milim Nava|99.0|滅|Drago-Nova
-Guy Crimson|94.0|紅|Premier roi-démon
-Veldora Tempest|98.6|嵐|Dragon des tempêtes
-Diablo|92.9|黒|Démon primordial
-Benimaru|84.7|炎|Flammes noires
-Shion|76.7|剛|Force démesurée
-Souei|76.3|影|Clones et fils d'acier
-Hakurou|36.7|剣|Maître sabreur
-Gobta|33.2|狼|Gobelin chanceux`],
-  ['sk', 'Sakamoto Days', '#a8323e', `Takamura|89.7|斬|Sabre insaisissable
-Uzuki|85.2|殺|Tueur de tueurs
-Taro Sakamoto|96.0|店|Assassin légendaire
-Yoichi Nagumo|95.5|変|Maître du déguisement
-Gaku|80.3|槌|Force brute
-Shishiba|73.5|鎚|Marteaux jumeaux
-Osaragi|77.3|鋸|Scie circulaire
-Shin Asakura|61.6|読|Lecture des pensées
-Heisuke Mashimo|32.7|狙|Tireur d'élite
-Lu Shaotang|42.3|酔|Tai-chi ivre`]
+  ['db', 'Dragon Ball', '#d9480f', `Beerus|98.1|破|Dieu de la Destruction
+Vegetto|99.4|合|Fusion Potara
+Son Goku|88.7|空|Kamehameha
+Broly|89.0|暴|Super Saiyan légendaire
+Zamasu fusionné|96.9|神|Corps immortel
+Vegeta|88.4|王|Final Flash
+Son Gohan|72.2|怒|Potentiel caché
+Freezer|71.6|帝|Tyran de l'espace
+Majin Buu|57.2|菓|Régénération totale
+Cell|43.6|完|Être parfait
+Trunks|71.9|剣|Épée du futur
+Piccolo|58.6|魔|Makankosappo
+Krilin|27.6|円|Kienzan
+Mr. Satan|9.0|星|Bluff de champion`],
+  ['op', 'One Piece', '#b3261e', `Imu|96.3|虚|Trône vide
+Gol D. Roger|94.4|海|Roi des Pirates
+Monkey D. Luffy|72.4|麦|Gear et haki des rois
+Shanks|93.2|覇|Haki écrasant
+Barbe Blanche|86.1|震|Tremblements de terre
+Barbe Noire|85.3|闇|Fruit des ténèbres
+Kaido|70.7|龍|Créature la plus forte
+Dracule Mihawk|85.6|鷹|Meilleur épéiste du monde
+Roronoa Zoro|55.5|刀|Style à trois sabres
+Trafalgar Law|87.8|手|Room et chirurgie
+Sanji|55.8|脚|Jambe du diable
+Portgas D. Ace|36.3|火|Poing ardent
+Nami|37.8|天|Maîtrise du climat
+Tony Tony Chopper|25.1|医|Rumble Ball
+Usopp|19.5|狙|Tireur d'élite
+Baggy|34.8|化|Corps fragmenté`],
+  ['na', 'Naruto', '#c2570c', `Naruto Uzumaki|82.2|渦|Mode Ermite et Kurama
+Madara Uchiha|92.3|斑|Susanoo parfait
+Sasuke Uchiha|68.6|雷|Chidori et Rinnegan
+Itachi Uchiha|82.7|烏|Maître du genjutsu
+Kakashi Hatake|69.5|写|Ninja copieur
+Jiraya|56.3|蛙|Ermite des crapauds
+Gaara|41.3|砂|Défense de sable
+Sakura Haruno|15.5|桜|Force du Byakugô
+Rock Lee|25.9|蓮|Huit portes
+Hinata Hyuga|20.3|柔|Poing souple`],
+  ['bl', 'Bleach', '#1f2a44', `Yhwach|100|滅|The Almighty
+Sosuke Aizen|98.5|鏡|Hypnose absolue
+Ichibei Hyosube|98.8|筆|Pouvoir des noms
+Genryusai Yamamoto|86.7|炎|Ryujin Jakka
+Ichigo Kurosaki|99.1|月|Getsuga Tensho
+Gerard Valkyrie|87.3|奇|The Miracle
+Lille Barro|89.5|貫|Tir qui transperce tout
+Oetsu Nimaiya|95.4|刃|Créateur des zanpakuto
+Shunsui Kyoraku|74.5|笠|Jeux d'ombres
+Pernida Parnkgjas|74.8|左|Contrôle des nerfs
+Kenpachi Zaraki|87.0|戦|Soif de combat
+Askin Nakk Le Vaar|87.5|毒|Dose mortelle
+Coyote Stark|56.9|狼|Meute de loups
+Uryu Ishida|91.3|弓|Archer quincy
+Yoruichi Shihoin|86.4|瞬|Déesse de l'éclair
+Kisuke Urahara|97.5|策|Plan pour tout
+Grimmjow Jaggerjack|71.0|豹|Panthère destructrice
+Nelliel Tu Odelschwanck|71.3|槍|Lance de Gamuza
+Byakuya Kuchiki|57.5|散|Mille lames de cerisier
+Shinji Hirako|59.2|逆|Monde inversé
+Toshiro Hitsugaya|89.8|氷|Dragon de glace
+Rukia Kuchiki|58.9|雪|Zanpakuto des neiges
+Renji Abarai|59.5|蛇|Sabre serpent
+Orihime Inoue|99.7|盾|Bouclier du rejet
+Kon|5.0|綿|Peluche courageuse`],
+  ['ds', 'Demon Slayer', '#0f7a63', `Muzan Kibutsuji|76.8|鬼|Roi des démons
+Kokushibo|76.5|月|Souffle de la lune
+Kyojuro Rengoku|61.6|炎|Souffle de la flamme
+Giyu Tomioka|60.4|水|Onzième forme de l'eau
+Tengen Uzui|63.6|音|Souffle du son
+Tanjiro Kamado|48.3|日|Danse du dieu du feu
+Nezuko Kamado|50.3|竹|Sang explosif
+Shinobu Kocho|62.2|蝶|Poison de glycine
+Zenitsu Agatsuma|46.5|眠|Éclair foudroyant
+Inosuke Hashibira|46.3|猪|Souffle de la bête`],
+  ['jj', 'Jujutsu Kaisen', '#3b2a8c', `Ryomen Sukuna|84.7|呪|Roi des fléaux
+Satoru Gojo|97.8|無|L'Infini
+Maki Zenin|66.0|武|Maîtresse d'armes
+Yuji Itadori|85.0|拳|Rayon noir
+Mahito|53.5|魂|Transfiguration
+Kento Nanami|17.1|七|Ratio 7:3
+Megumi Fushiguro|51.7|影|Dix ombres
+Toge Inumaki|39.4|言|Parole maudite
+Nobara Kugisaki|22.7|釘|Clous et poupée
+Panda|12.2|熊|Trois noyaux`],
+  ['mh', 'My Hero Academia', '#14734a', `All Might|77.4|勝|Symbole de la paix
+Tomura Shigaraki|79.3|崩|Désintégration
+Izuku Midoriya|75.1|志|One For All
+Endeavor|66.9|焔|Flammes de l'enfer
+Katsuki Bakugo|67.7|爆|Explosion
+Shoto Todoroki|77.9|半|Glace et feu
+Fumikage Tokoyami|38.2|鴉|Dark Shadow
+Eraser Head|47.7|消|Efface les Alters
+Tenya Iida|33.2|速|Moteurs aux mollets
+Ochaco Uraraka|30.0|浮|Gravité zéro`],
+  ['sn', "L'Attaque des Titans", '#6b4a2b', `Eren Jäger|77.1|進|Titan assaillant
+Sieg Jäger|64.2|獣|Titan bestial
+Reiner Braun|49.4|鎧|Titan cuirassé
+Annie Leonhart|49.1|晶|Titan féminin
+Levi Ackerman|75.9|翼|Soldat le plus fort
+Mikasa Ackerman|75.7|守|Instinct Ackerman
+Armin Arlert|35.5|海|Fin stratège
+Erwin Smith|35.1|心|Commandant né
+Hansi Zoé|13.1|知|Experte des Titans
+Sasha Braus|26.7|芋|Archère affamée`],
+  ['hh', 'Hunter × Hunter', '#2b7a1f', `Meruem|81.6|蟻|Roi des fourmis
+Isaac Netero|66.3|祈|Bodhisattva aux cent mains
+Neferpitou|64.8|猫|Garde royale
+Chrollo Lucilfer|90.4|盗|Voleur de pouvoirs
+Hisoka|62.7|札|Bungee Gum
+Kurapika|51.2|鎖|Chaînes du jugement
+Killua Zoldyck|65.4|電|Vitesse de l'éclair
+Gon Freecss|54.3|釣|Jajanken
+Biscuit Krueger|29.2|宝|Force dissimulée
+Leolio|13.9|鞄|Poing à distance`],
+  ['op1', 'One Punch Man', '#a31621', `Saitama|95.7|一|Un seul coup de poing
+Garou|84.1|狼|Chasseur de héros
+Boros|83.3|宙|Conquérant de l'univers
+Tatsumaki|48.6|巻|Tornade psychique
+Genos|53.7|機|Cyborg démoniaque
+Bang|40.5|流|Poing de l'eau qui coule
+Sonic|43.2|忍|Ninja supersonique
+Fubuki|23.5|吹|Blizzard infernal
+Mumen Rider|11.4|輪|Justice à vélo
+King|6.6|運|Réputation terrifiante`],
+  ['fm', 'Fullmetal Alchemist', '#8c1c13', `Père|68.9|父|Alchimie sans limite
+Roy Mustang|61.0|火|Claquement de flammes
+King Bradley|76.2|眼|Œil ultime
+Edward Elric|50.9|錬|Alchimie sans cercle
+Alphonse Elric|39.8|鎧|Armure vivante
+Scar|60.1|傷|Bras destructeur
+Envy|46.0|妬|Métamorphose
+Alex Louis Armstrong|34.0|筋|Muscles ancestraux
+Riza Hawkeye|31.6|銃|Œil de faucon
+Winry Rockbell|7.4|工|Mécanicienne de génie`],
+  ['dn', 'Death Note', '#2b2b30', `Ryuk|63.0|死|Dieu de la mort
+Light Yagami|21.9|夜|Carnet mortel
+L|17.9|謎|Meilleur détective`],
+  ['ft', 'Fairy Tail', '#b0304f', `Zeleph|92.0|黒|Magie noire
+Natsu Dragneel|78.2|竜|Chasseur de dragons
+Erza Scarlett|79.9|緋|Armures magiques
+Jellal Fernandes|79.1|流|Magie céleste
+Grey Fullbuster|65.7|凍|Création de glace
+Gajil Redfox|62.5|鉄|Dragon d'acier
+Jubia Lokser|52.0|雨|Corps d'eau
+Wendy Marvel|40.9|風|Dragon céleste
+Lucy Heartfilia|47.4|鍵|Clés célestes
+Happy|8.2|魚|Chat volant`],
+  ['bc', 'Black Clover', '#20232a', `Julius Novachrono|95.0|時|Magie du temps
+Asta|67.5|反|Anti-magie
+Yuno|81.9|葉|Magie du vent
+Mereoleona Vermillion|80.8|獅|Lionne indomptable
+Yami Sukehiro|78.5|闇|Magie des ténèbres
+Noelle Silva|67.2|銀|Dragon des mers
+Charmy Pappitson|44.0|羊|Moutons cuisiniers
+Luck Voltia|54.6|雷|Berserker joyeux
+Vanessa Enoteca|38.6|糸|Fil du destin
+Magna Swing|37.4|火|Boule de feu`],
+  ['cm', 'Chainsaw Man', '#b8430a', `Makima|80.2|支|Emprise totale
+Pochita|39.0|犬|Cœur de tronçonneuse
+Denji|61.3|鋸|Homme-tronçonneuse
+Reze|63.3|弾|Femme-bombe
+Power|47.1|血|Armes de sang
+Kishibe|45.4|狩|Chasseur vétéran
+Angel|60.7|羽|Vole la durée de vie
+Aki Hayakawa|30.8|狐|Pacte du renard
+Himeno|21.1|幽|Main fantôme
+Kobeni|28.4|泣|Esquive panique`],
+  ['sl', 'Solo Leveling', '#2541a8', `Sung Jinwoo|94.1|影|Monarque des ombres
+Thomas Andre|75.4|巨|Le Goliath
+Beru|70.4|蟻|Roi fourmi
+Igris|68.3|騎|Chevalier écarlate
+Go Gunhee|52.3|長|Président des chasseurs
+Cha Hae-in|77.6|舞|Danse de l'épée
+Choi Jong-in|52.9|炎|Chasseur ultime
+Baek Yoonho|42.5|虎|Tigre blanc
+Yoo Jinho|14.7|盾|Allié fidèle
+Sung Jinah|5.8|妹|Petite sœur en or`],
+  ['jo', "JoJo's Bizarre Adventure", '#7b2d8e', `Giorno Giovanna|83.9|金|Gold Experience
+Dio Brando|83.6|世|The World
+Jotaro Kujo|92.6|星|Star Platinum
+Josuke Higashikata|68.0|直|Crazy Diamond
+Joseph Joestar|51.4|波|Onde et ruse
+Jean Pierre Polnareff|50.6|剣|Silver Chariot
+Jonathan Joestar|40.1|紳|Onde du gentleman
+Noriaki Kakyoin|49.7|緑|Emerald Splash
+Iggy|36.7|砂|The Fool
+Robert E. O. Speedwagon|9.8|友|Ami inébranlable`],
+  ['sd', 'Seven Deadly Sins', '#9c2f10', `Escanor|93.5|陽|Orgueil du soleil
+Meliodas|82.5|憤|Full Counter
+Zeldris|69.2|冥|Prince des démons
+Merlin|78.8|術|Magie infinie
+Ban|70.1|狐|Immortel
+King|56.1|槍|Lance Chastiefol
+Elizabeth Liones|80.5|癒|Pouvoir de guérison
+Diane|44.8|地|Force de géante
+Gowther|42.9|操|Manipule les esprits
+Hawk|10.6|豚|Chevalier des restes`],
+  ['tg', 'Tokyo Ghoul', '#4a1530', `Kisho Arima|64.5|白|Dieu de la mort du CCG
+Ken Kaneki|63.9|喰|Goule borgne
+Toka Kirishima|45.1|兎|Lapin noir`],
+  ['ff', 'Fire Force', '#c03a00', `Benimaru Shinmon|93.8|紅|Double génération
+Shinra Kusakabe|89.2|足|Pas du diable
+Arthur Boyle|84.4|騎|Excalibur de plasma
+Sho Kusakabe|72.7|停|Arrêt du temps
+Joker|52.6|札|Cartes explosives
+Maki Oze|35.9|踊|Flammes dansantes
+Takehisa Hinawa|44.4|銃|Balles contrôlées
+Akitaru Obi|41.7|隊|Capitaine sans pouvoir
+Tamaki Kotatsu|46.8|猫|Flammes de chat
+Iris|45.7|祈|Prière apaisante`],
+  ['sa', 'Sword Art Online', '#24506b', `Alice Synthesis Thirty|54.0|金|Olivier odorant
+Kirito|50.0|黒|Double lame
+Asuna Yuuki|48.0|閃|L'Éclair`],
+  ['ss', 'Saint Seiya', '#1a4b9b', `Hadès|97.2|冥|Dieu des Enfers
+Poséidon|91.6|海|Empereur des mers
+Rhadamanthe|74.2|翼|Juge des Enfers, la Wyvern
+Shaka|73.9|仏|Homme le plus proche des dieux
+Athéna|96.0|神|Cosmos divin
+Kanon|91.0|幻|Triangle d'or
+Saga|59.8|双|Explosion galactique
+Minos|73.6|糸|Juge des Enfers, le Griffon
+Éaque|73.3|鳥|Juge des Enfers, le Garuda
+Ikki|85.8|鳳|Vol du Phénix
+Seiya|88.1|馬|Météores de Pégase
+Aiolia|37.0|獅|Éclair du Lion
+Shiryu|58.1|龍|Colère du Dragon
+Shun|57.8|鎖|Chaîne d'Andromède
+Mu|73.0|羊|Mur de cristal
+Hyoga|58.4|氷|Poussière de diamant`],
+  ['fr', 'Frieren', '#5a6f1d', `Frieren|79.6|葬|Tueuse de démons
+Fern|65.1|紫|Zoltraak éclair
+Stark|53.2|斧|Hache de guerre`],
+  ['te', 'Tensura', '#1c7fa6', `Rimuru Tempest|96.6|魔|Slime dévoreur
+Milim Nava|94.7|滅|Drago-Nova
+Guy Crimson|83.0|紅|Premier roi-démon
+Veldora Tempest|92.9|嵐|Dragon des tempêtes
+Diablo|81.3|黒|Démon primordial
+Benimaru|69.8|炎|Flammes noires
+Shion|56.6|剛|Force démesurée
+Souei|54.9|影|Clones et fils d'acier
+Hakurou|24.3|剣|Maître sabreur
+Gobta|18.7|狼|Gobelin chanceux`],
+  ['sk', 'Sakamoto Days', '#a8323e', `Takamura|81.0|斬|Sabre insaisissable
+Uzuki|66.6|殺|Tueur de tueurs
+Taro Sakamoto|90.7|店|Assassin légendaire
+Yoichi Nagumo|90.1|変|Maître du déguisement
+Gaku|61.9|槌|Force brute
+Shishiba|48.8|鎚|Marteaux jumeaux
+Osaragi|55.2|鋸|Scie circulaire
+Shin Asakura|42.1|読|Lecture des pensées
+Heisuke Mashimo|16.3|狙|Tireur d'élite
+Lu Shaotang|32.4|酔|Tai-chi ivre`]
 ];
 </script>
 <script>
@@ -517,6 +553,14 @@ const Son = (() => {
     good: t => [72, 76, 79].forEach((n, i) => tone(sfxBus, n, t + .12 + i * .06, .16, 'square', .13)),
     bad: t => [60, 56].forEach((n, i) => tone(sfxBus, n, t + .12 + i * .12, .2, 'sawtooth', .13)),
     joker: t => [72, 79, 84, 91].forEach((n, i) => tone(sfxBus, n, t + i * .05, .2, 'triangle', .25)),
+    // Révélation : de Commun (r0) à Divin (r5)
+    r0: t => tone(sfxBus, 64, t + .1, .15, 'triangle', .25),
+    r1: t => [67, 71].forEach((n, i) => tone(sfxBus, n, t + .1 + i * .08, .2, 'triangle', .25)),
+    r2: t => [67, 71, 74].forEach((n, i) => tone(sfxBus, n, t + .1 + i * .08, .25, 'square', .13)),
+    r3: t => { noise(sfxBus, t + .1, .3, .3, 1200); [67, 71, 74, 79].forEach((n, i) => tone(sfxBus, n, t + .12 + i * .08, .35, 'square', .14)); },
+    r4: t => { noise(sfxBus, t, .7, .7, 600, 'lowpass'); tone(sfxBus, 38, t, .7, 'sawtooth', .3, -14); [64, 68, 71, 76, 80].forEach((n, i) => tone(sfxBus, n, t + .06 + i * .08, .6, 'square', .14)); },
+    r5: t => { noise(sfxBus, t, 1.1, .8, 600, 'lowpass'); tone(sfxBus, 36, t, 1, 'sine', .6, -12); [60, 64, 67, 72, 76, 79, 84, 88, 91].forEach((n, i) => { tone(sfxBus, n, t + .05 + i * .08, 1.2, 'square', .09); tone(sfxBus, n - 12, t + .05 + i * .08, 1.2, 'triangle', .14); }); [72, 76, 79, 84].forEach(n => tone(sfxBus, n, t + .95, 1.8, 'triangle', .13)); },
+    charge: (t, k) => { tone(sfxBus, 48 + k * 4, t, .2, 'sawtooth', .1 + k * .02, 7); tone(sfxBus, 72 + k * 4, t, .12, 'square', .07); noise(sfxBus, t, .1, .1 + k * .06, 900, 'lowpass'); },
     found: t => [64, 71, 76].forEach((n, i) => tone(sfxBus, n, t + i * .1, .25, 'square', .14)),
     win: t => [[67,0],[67,.13],[67,.26],[72,.4],[76,.6],[79,.8],[84,1]].forEach(([n, d]) => { tone(sfxBus, n, t + d, .34, 'square', .15); tone(sfxBus, n - 12, t + d, .34, 'triangle', .22); }),
     lose: t => [[67,0],[63,.22],[60,.44],[55,.7]].forEach(([n, d]) => tone(sfxBus, n, t + d, .45, 'triangle', .3))
@@ -528,9 +572,122 @@ const Son = (() => {
   return {
     init,
     set(o) { Object.assign(opt, o); volumes(); },
-    play(n) { if (ctx && ctx.state !== 'closed' && opt.sfx) FX[n](ctx.currentTime + .01); },
+    play(n, k) { if (ctx && ctx.state !== 'closed' && opt.sfx) FX[n](ctx.currentTime + .01, k); },
     music(n) { if (track !== n) { track = n; step = 0; if (ctx) next = ctx.currentTime + .05; } }
   };
+})();
+</script>
+<script>
+// Effets de révélation dessinés sur canvas : 1 faisceaux bleus, 2 éclairs violets,
+// 3 flammes dorées, 4 flammes noires et rouges, 5 lumière arc-en-ciel. Les ailes sont en SVG.
+const Effets = (() => {
+  const R = Math.random;
+  function grain(stops) {                       // pastille floue pré-dessinée, bien plus rapide qu'un flou
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    stops.forEach(([p, col]) => g.addColorStop(p, col)); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c;
+  }
+  // Point au hasard sur le contour de la carte (plus souvent en bas et sur les côtés).
+  function bord(b) {
+    const q = R();
+    if (q < .14) return [b.x + R() * b.w, b.y + b.h];
+    if (q < .4) return [b.x, b.y + R() * b.h];
+    if (q < .66) return [b.x + b.w, b.y + R() * b.h];
+    return [b.x + R() * b.w, b.y];
+  }
+  function flammes(b, noires) {
+    const or = grain([[0, 'rgba(255,250,200,1)'], [.25, 'rgba(255,205,60,.85)'], [.6, 'rgba(255,130,0,.35)'], [1, 'rgba(255,90,0,0)']]);
+    const rouge = grain([[0, 'rgba(255,95,50,1)'], [.25, 'rgba(255,50,30,.9)'], [.6, 'rgba(190,0,15,.4)'], [1, 'rgba(120,0,10,0)']]);
+    const noir = grain([[0, 'rgba(0,0,0,1)'], [.5, 'rgba(5,0,2,.85)'], [1, 'rgba(10,0,4,0)']]);
+    const P = [], T = b.w / 200;
+    const naitre = (vieux) => { let [x, y] = bord(b); if (x === b.x) x -= R() * 16 * T; else if (x === b.x + b.w) x += R() * 16 * T; if (y === b.y) y += 14 * T; const k = noires && R() < .42; return { x, y, s: (30 + R() * 44) * T * (k ? 1.25 : 1), v: (80 + R() * 190) * T, a: vieux ? R() : 0, d: .4 + R() * .55, p: R() * 6.3, k }; };
+    for (let i = 0; i < 300; i++) P.push(naitre(true));
+    return (x, dt, t) => {
+      const mont = Math.min(1, t / .25), boost = 1 + 1.2 * Math.max(0, 1 - t / .5);
+      const trace = (k, im, mode) => {
+        x.globalCompositeOperation = mode;
+        for (const p of P) if (p.k === k) {
+          const f = 1 - p.a, s = p.s * (.35 + f) * boost;
+          x.globalAlpha = Math.min(1, p.a * 6) * f * mont * (k ? .95 : noires ? .42 : .5);
+          x.drawImage(im, p.x + Math.sin(p.p + p.a * 7) * 9 * T - s / 2, p.y - s * .8, s, s * 1.7);
+        }
+      };
+      if (noires) trace(true, noir, 'source-over');
+      trace(false, noires ? rouge : or, 'lighter');
+      for (let i = 0; i < P.length; i++) { const p = P[i]; p.y -= p.v * dt * boost; p.a += dt / p.d; if (p.a >= 1) P[i] = naitre(); }
+      // Braises
+      x.globalCompositeOperation = 'lighter'; x.fillStyle = noires ? '#ff3b20' : '#ffd84a';
+      for (let i = 0; i < 26; i++) { const q = (t * (.35 + i % 5 * .08) + i * .377) % 1; x.globalAlpha = (1 - q) * mont; const s = (2 + i % 4) * T; x.fillRect(b.x + (i * .618 % 1 * 1.5 - .25) * b.w + Math.sin(t * 3 + i) * 12, b.y + b.h - q * b.h * 1.7, s, s); }
+    };
+  }
+  function eclairs(b) {
+    let L = [], proch = 0;
+    const casse = (x1, y1, x2, y2, amp) => { let p = [[x1, y1], [x2, y2]]; for (let k = 0; k < 5; k++) { const n = []; for (let i = 0; i < p.length - 1; i++) { const [a, c] = p[i], [d, e] = p[i + 1]; const l = Math.hypot(d - a, e - c) || 1, o = (R() - .5) * amp; n.push(p[i], [(a + d) / 2 - (e - c) / l * o, (c + e) / 2 + (d - a) / l * o]); } n.push(p[p.length - 1]); p = n; amp *= .55; } return p; };
+    const naitre = fort => {
+      const [x, y] = bord(b), cx = b.x + b.w / 2, cy = b.y + b.h / 2, a = Math.atan2(y - cy, x - cx) + (R() - .5) * .9, d = b.w * (.45 + R() * (fort ? 1.3 : .6));
+      const p = casse(x, y, x + Math.cos(a) * d, y + Math.sin(a) * d, d * .5); L.push({ p, a: 0, d: .16 + R() * .2, e: fort ? 1.6 : 1 });
+      if (R() < .7) { const m = p[p.length >> 1], a2 = a + (R() < .5 ? .8 : -.8); L.push({ p: casse(m[0], m[1], m[0] + Math.cos(a2) * d * .45, m[1] + Math.sin(a2) * d * .45, d * .22), a: 0, d: .14, e: .6 }); }
+    };
+    return (x, dt, t) => {
+      if (t > proch) { const n = t < .3 ? 9 : 3; for (let i = 0; i < n; i++) naitre(t < .3 || R() < .4); proch = t + (t < .3 ? .06 : .04 + R() * .06); }
+      x.globalCompositeOperation = 'lighter'; x.lineJoin = 'round'; x.lineCap = 'round';
+      const T = b.w / 200;
+      for (const l of L) {
+        x.beginPath(); l.p.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]));
+        const f = 1 - l.a;
+        for (const [w, c, al] of [[17, '#6a1bff', .22], [7, '#a45cff', .55], [2.4, '#fff', 1]]) { x.lineWidth = w * T * l.e; x.strokeStyle = c; x.globalAlpha = al * f; x.stroke(); }
+        l.a += dt / l.d;
+      }
+      L = L.filter(l => l.a < 1);
+      // Le contour de la carte grésille
+      x.globalAlpha = .35 + R() * .5; x.lineWidth = 5 * T; x.strokeStyle = '#b57bff'; x.strokeRect(b.x - 3, b.y - 3, b.w + 6, b.h + 6);
+    };
+  }
+  function faisceaux(b) {
+    const F = Array.from({ length: 13 }, (_, i) => ({ x: b.x - b.w * .22 + i / 12 * b.w * 1.44, w: (5 + R() * 15) * b.w / 200, p: R() * 6.3, v: .9 + R() * 1.2 }));
+    return (x, dt, t, W, H) => {
+      const m = Math.min(1, t / .5); x.globalCompositeOperation = 'lighter';
+      for (const f of F) {
+        const h = (b.h * 1.25 + b.y * .5) * (1 - (1 - m) ** 3), bas = b.y + b.h + 26, g = x.createLinearGradient(0, bas, 0, bas - h);
+        g.addColorStop(0, 'rgba(90,180,255,0)'); g.addColorStop(.12, 'rgba(120,200,255,.75)'); g.addColorStop(1, 'rgba(60,140,255,0)');
+        x.globalAlpha = .3 + .3 * Math.sin(t * f.v * 3 + f.p); x.fillStyle = g; x.fillRect(f.x - f.w / 2, bas - h, f.w, h);
+      }
+      x.fillStyle = '#cfeaff';
+      for (let i = 0; i < 22; i++) { const q = (t * .45 + i * .377) % 1, s = 2 + i % 3; x.globalAlpha = Math.sin(q * 3.14) * m * .9; x.fillRect(b.x + (i * .618 % 1 * 1.4 - .2) * b.w, b.y + b.h - q * b.h * 1.3, s, s); }
+    };
+  }
+  function divin(b) {
+    const im = [0, 40, 70, 150, 200, 270, 320].map(h => grain([[0, '#fff'], [.3, `hsla(${h},100%,78%,.8)`], [1, `hsla(${h},100%,60%,0)`]]));
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    const P = Array.from({ length: 110 }, (_, i) => ({ a: R() * 6.283, r: R(), v: .16 + R() * .3, s: 5 + R() * 15, k: i % im.length }));
+    return (x, dt, t, W, H) => {
+      const M = Math.hypot(W, H) * .62, choc = 1 + 5 * Math.max(0, 1 - t / .45);
+      x.globalCompositeOperation = 'lighter';
+      for (const p of P) { p.r += p.v * dt * choc; if (p.r > 1) p.r -= 1; const d = b.w * .4 + p.r * M, a = p.a + t * .12, s = p.s * b.w / 200 * (.6 + p.r); x.globalAlpha = Math.sin(p.r * 3.14) * Math.min(1, t * 6); x.drawImage(im[p.k], cx + Math.cos(a) * d - s, cy + Math.sin(a) * d - s, s * 2, s * 2); }
+    };
+  }
+  function lancer(cv, b, n) {
+    const W = cv.clientWidth, H = cv.clientHeight, r = Math.min(1.5, devicePixelRatio || 1);
+    cv.width = W * r; cv.height = H * r;
+    const x = cv.getContext('2d'), f = [null, faisceaux, eclairs, b => flammes(b, false), b => flammes(b, true), divin][n](b);
+    let t0 = 0, av = 0;
+    (function image(t) {
+      if (!cv.isConnected) return;
+      t0 ||= t; const dt = Math.min(.05, (t - av) / 1000 || 0); av = t;
+      x.setTransform(r, 0, 0, r, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H);
+      f(x, dt, (t - t0) / 1000, W, H); requestAnimationFrame(image);
+    })(performance.now());
+  }
+  // Une aile : trois rangs de plumes fixées le long d'un bras courbe, repliées puis déployées une à une.
+  function aile() {
+    const bras = u => [2 * u * (1 - u) * 45 + u * u * 150, 2 * u * (1 - u) * -120 + u * u * -128];
+    const rang = (n, L0, L1, larg, coul, dec) => Array.from({ length: n }, (_, i) => {
+      const u = 1 - i / (n - 1), [px, py] = bras(u), ang = 96 - 142 * u ** 1.15, L = L0 + (L1 - L0) * Math.sin(u * 1.9) , w = larg;
+      return `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)})"><path class="pl" style="--r:${ang.toFixed(1)}deg;--d:${(dec + (1 - u) * .16).toFixed(2)}s" d="M0 ${-w * .3}C${L * .3} ${-w} ${L * .8} ${-w * .9} ${L} 0C${L * .8} ${w * .7} ${L * .3} ${w * .8} 0 ${w * .3}Z" fill="${coul}"/></g>`;
+    }).join('');
+    return `<svg viewBox="0 0 10 10" aria-hidden="true">${rang(13, 80, 205, 15, '#dfe6ff', .1)}${rang(11, 50, 122, 14, '#f1f4ff', .06)}${rang(9, 28, 66, 12, '#fff', 0)}</svg>`;
+  }
+  return { lancer, ailes: () => `<div class="ailes"><div>${aile()}</div><div>${aile()}</div></div>` };
 })();
 </script>
 <script>
@@ -544,7 +701,7 @@ const TOURS = 5, MAIN = 5;
 /* ---------- Sauvegarde ---------- */
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem('choc-' + k)); return v ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem('choc-' + k, JSON.stringify(v)); } catch {} };
-const opt = Object.assign({ nom: 'Joueur', nom2: 'Joueur 2', music: true, sfx: true, vol: 60, diff: 1, tiers: false }, load('options', {}));
+const opt = Object.assign({ nom: 'Joueur', nom2: 'Joueur 2', music: true, sfx: true, vol: 60, diff: 1 }, load('options', {}));
 const vide = () => ({ j: 0, v: 0, serie: 0, best: 0, modes: {}, top: [], hist: [], usage: {} });
 let scores = Object.assign(vide(), load('scores', {}));
 let G = load('partie', null);
@@ -560,12 +717,14 @@ for (const [k, u, col, txt] of UNIVERS) for (const l of txt.split('\n')) {
   const c = { id: k + ':' + nom, k, u, col, nom, base: Math.round(n * 10), kanji, atout };
   C.push(c); byId[c.id] = c;
 }
+const IMG = {};                                           // images ajoutées sur cet appareil : id -> adresse blob
 const note = c => c.base;                 // en dixièmes (entier)
 const tier = n => TIERS.find(t => n >= t.min * 10);
 if (G && ![...G.main, ...G.eq[0], ...G.eq[1]].every(i => byId[i])) G = null;
 
 const tag = c => { const t = tier(note(c)); return `<span class="tier" style="--tc:${t.c};--tt:${t.t || '#fff'}">${t.k}</span>`; };
-const inner = (c, t) => `<span class="seal" lang="ja" aria-hidden="true">${c.kanji}</span><span class="t"><b>${esc(c.nom)}</b><small class="u">${esc(c.u)}</small>${t ? tag(c) : `<small>${esc(c.atout)}</small>`}</span>`;
+const dessin = c => IMG[c.id] ? `<img src="${IMG[c.id]}" alt="">` : c.kanji;
+const inner = (c, t) => `<span class="seal" lang="ja" aria-hidden="true">${dessin(c)}</span><span class="t"><b>${esc(c.nom)}</b><small class="u">${esc(c.u)}</small>${t ? tag(c) : `<small>${esc(c.atout)}</small>`}</span>`;
 const carte = (c, t) => `<div class="card" style="--c:${c.col}">${inner(c, t)}</div>`;
 
 const IC = {
@@ -591,7 +750,7 @@ const seg = (a, items, cur) => `<div class="seg" role="group">${items.map((x, i)
 let duo;
 function home() {
   Son.music('menu');
-  if (!duo) { const f = C.filter(c => c.base >= 880); const a = f[Math.random() * f.length | 0]; const g = f.filter(c => c.k !== a.k); duo = [a, g[Math.random() * g.length | 0]]; }
+  if (!duo) { const f = C.filter(c => c.base >= TIERS[1].min * 10); const a = f[Math.random() * f.length | 0]; const g = f.filter(c => c.k !== a.k); duo = [a, g[Math.random() * g.length | 0]]; }
   show('home', `<div class="top"><div class="title" style="flex:1"><h1>Choc des Tiers</h1></div>${ico('mute', muet() ? 'off' : 'on', muet() ? 'Activer le son' : 'Couper le son')}${ico('settings', 'gear', 'Réglages')}</div>
   <div class="hero">${duo.map(c => carte(c)).join('')}${etoile}</div>
   <div class="home"><div class="plays">
@@ -610,7 +769,7 @@ function tirer() {
   G.vus.push(...libres); G.main = libres;
 }
 function nouvelle(mode, adv, diff) {
-  G = { mode, adv, diff, tour: 0, phase: 'moi', eq: [[], []], mains: [[], []], main: [], vus: [], choix: null, jok: [0, 1].map(() => ({ indice: true, relance: true })), vue: false };
+  G = { mode, adv, diff, tour: 0, phase: 'moi', eq: [[], []], mains: [[], []], main: [], vus: [], choix: null, jok: [0, 1].map(() => ({ relance: true })) };
   tirer(); save('partie', G); selection(true);
 }
 const chance = () => { let s = 0; for (let i = 0; i < 6; i++) s += Math.random(); return (s - 3) / .707; };   // loi normale approchée
@@ -618,17 +777,17 @@ function choixIA() {
   const s = DIFFS[G.diff].s * 10;
   return G.main.map(id => [note(byId[id]) + chance() * s, id]).sort((a, b) => b[0] - a[0])[0][1];
 }
-const slots = (i, n) => `<div class="team p${i + 1}"><p>${esc(n)}</p><div class="slots">${Array.from({ length: TOURS }, (_, k) => { const c = byId[G.eq[i][k]]; return c ? `<span class="slot on" lang="ja" style="--c:${c.col}" title="${esc(c.nom)}">${c.kanji}</span>` : '<span class="slot"></span>'; }).join('')}</div></div>`;
+const slots = (i, n) => `<div class="team p${i + 1}"><p>${esc(n)}</p><div class="slots">${Array.from({ length: TOURS }, (_, k) => { const c = byId[G.eq[i][k]]; return c ? `<span class="slot on" lang="ja" style="--c:${c.col}" title="${esc(c.nom)}">${dessin(c)}</span>` : '<span class="slot"></span>'; }).join('')}</div></div>`;
 
 function selection(anim) {
   if (G.phase === 'duel') return duels();
   Son.music('duel');
-  const k = G.phase === 'moi' ? 0 : 1, local = G.mode === 'local', moi = !k || local, j = G.jok[k], voir = opt.tiers || G.vue && moi;
+  const k = G.phase === 'moi' ? 0 : 1, local = G.mode === 'local', moi = !k || local, j = G.jok[k];
   const dem = local ? `${esc(k ? G.adv : opt.nom)}, à toi de choisir` : 'Choisis ton personnage';
   const id = show('jeu', `${top_(`Tour ${G.tour + 1} sur ${TOURS}`)}
   <div class="teams">${slots(0, opt.nom)}${slots(1, G.adv)}</div>
-  <div class="ask"><p id="msg" aria-live="polite">${moi ? dem : esc(G.adv) + ' choisit…'}</p>${moi ? `<button class="btn" data-a="indice" ${j.indice && !voir ? '' : 'disabled'}>Voir les tiers</button><button class="btn" data-a="relance" ${j.relance ? '' : 'disabled'}>Relancer</button>` : ''}</div>
-  <div class="hand p${k + 1} ${anim ? 'anim' : ''}">${G.main.map((x, i) => { const c = byId[x]; return `<button class="card pick" style="--c:${c.col};animation-delay:${i * 60}ms" data-a="pick" data-v="${esc(x)}" aria-pressed="${moi && G.choix === x}" ${moi ? '' : 'disabled'}>${inner(c, voir)}</button>`; }).join('')}</div>
+  <div class="ask"><p id="msg" aria-live="polite">${moi ? dem : esc(G.adv) + ' choisit…'}</p>${moi ? `<button class="btn" data-a="relance" ${j.relance ? '' : 'disabled'}>Relancer</button>` : ''}</div>
+  <div class="hand p${k + 1} ${anim ? 'anim' : ''}">${G.main.map((x, i) => { const c = byId[x]; return `<button class="card pick" style="--c:${c.col};animation-delay:${i * 60}ms" data-a="pick" data-v="${esc(x)}" aria-pressed="${moi && G.choix === x}" ${moi ? '' : 'disabled'}>${inner(c)}</button>`; }).join('')}</div>
   <div class="bar row">${moi ? `<button class="btn ${k ? 'b' : 'r'}" data-a="valider" ${G.choix ? '' : 'disabled'}>${G.choix ? 'Prendre ' + esc(byId[G.choix].nom) : 'Valider'}</button>` : `<button class="btn b" data-a="suite" disabled>${G.tour === TOURS - 1 ? 'Lancer les duels' : 'Tour suivant'}</button>`}</div>`);
   if (anim) Son.play('deal');
   if (!moi) tourAdverse(id);
@@ -641,15 +800,53 @@ async function tourAdverse(id) {
   const s = app.querySelector('[data-a=suite]'); s.disabled = false; s.focus({ preventScroll: true });
   Son.play('pick');
 }
-function valider() {
-  if (!G.choix) return;
-  const i = G.phase === 'moi' ? 0 : 1;
+let occupe = false;
+async function valider() {
+  if (!G.choix || occupe) return;
+  occupe = true;
+  const i = G.phase === 'moi' ? 0 : 1, c = byId[G.choix], humain = !i || G.mode === 'local';
   G.eq[i].push(G.choix); G.mains[i].push(G.main);
-  G.choix = null; G.vue = false;
+  G.choix = null;
   if (i) G.tour++;
   G.phase = i ? 'moi' : 'ia';
-  if (G.tour === TOURS) { G.phase = 'duel'; G.main = []; save('partie', G); return duels(); }
-  tirer(); save('partie', G); selection(true);
+  if (G.tour === TOURS) { G.phase = 'duel'; G.main = []; } else tirer();
+  save('partie', G);
+  if (humain) await reveler(c);
+  occupe = false;
+  G.phase === 'duel' ? duels() : selection(true);
+}
+
+/* ---------- Révélation du tier ---------- */
+const DUREES = [1100, 1700, 2000, 2500, 3000, 4000];      // de Commun à Divin, une fois la carte retournée
+const CHARGE = ['#8d877c', '#2f86ff', '#9a3dff', '#ffb300', '#ff1f2d', '#ffffff'];
+async function reveler(c) {
+  const t = tier(note(c)), n = TIERS.length - 1 - TIERS.indexOf(t), calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const el = document.createElement('div');
+  el.className = `rev n${n}`; el.tabIndex = -1; el.style.cssText = `--tc:${t.c};--tt:${t.t || '#fff'};--l:${CHARGE[0]}`;
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `${c.nom} : ${t.k}`);
+  el.innerHTML = `${n ? '<div class="lueur"></div>' : ''}${n === 5 ? '<div class="arc"></div>' : ''}${n > 2 ? '<div class="onde"></div>' : ''}${n > 3 ? '<div class="onde deux"></div>' : ''}${n === 5 ? Effets.ailes() : ''}${n ? '<canvas></canvas>' : ''}
+  <div class="scene"><div class="pivot">${carte(c)}${n ? '<div class="dos" aria-hidden="true">VS</div>' : ''}</div><strong>${t.k}</strong></div>${n > 1 ? '<div class="flash"></div>' : ''}`;
+  document.body.append(el); el.focus({ preventScroll: true });
+  let appui = () => {}; el.onclick = el.onkeydown = () => appui();
+  const pause = ms => Promise.race([wait(ms), new Promise(ok => appui = () => ok(true))]);
+  if (n && !calme) {                                       // la lueur monte de rareté en rareté, sans dire où elle s'arrête
+    await wait(260);
+    for (let k = 0; k <= n; k++) {
+      el.style.setProperty('--l', CHARGE[k]); el.style.setProperty('--k', k);
+      const s = el.querySelector('.scene'); s.classList.remove('bat'); void s.offsetWidth; s.classList.add('bat');
+      Son.play('charge', k);
+      if (await pause(k === n ? 420 : 250)) break;
+    }
+    el.style.setProperty('--l', CHARGE[n]);
+  }
+  el.classList.add('go'); Son.play('r' + n);
+  try { navigator.vibrate?.([0, 20, 40, 70, 120, 200][n]); } catch {}
+  if (n && !calme) {
+    const s = el.querySelector('.scene'), k = el.querySelector('.pivot');
+    Effets.lancer(el.querySelector('canvas'), { x: s.offsetLeft, y: s.offsetTop + k.offsetTop, w: k.offsetWidth, h: k.offsetHeight }, n);
+  }
+  appui = () => {}; await wait(350); await pause(DUREES[n] - 350);
+  el.remove();
 }
 
 /* ---------- Duels ---------- */
@@ -762,7 +959,7 @@ function dex() {
   <select class="fld" id="f-u" aria-label="Univers">${o('', 'Tous les univers', F.u)}${UNIVERS.map(u => o(u[0], u[1], F.u)).join('')}</select>
   <select class="fld" id="f-t" aria-label="Tier">${o('', 'Tous les tiers', F.t)}${TIERS.map(t => o(t.k, t.k, F.t)).join('')}</select>
   <select class="fld" id="f-s" aria-label="Tri">${o('note', 'Du plus fort au plus faible', F.s)}${o('nom', 'Par nom', F.s)}</select></div>
-  <p><span id="f-n"></span></p><div class="dex" id="f-l"></div>`);
+  <div class="ask"><p id="f-n"></p><button class="btn" data-a="images">Ajouter des images</button></div><div class="dex" id="f-l"></div>`);
   liste();
 }
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -770,17 +967,83 @@ function liste() {
   const l = C.filter(c => (!F.u || c.k === F.u) && (!F.t || tier(note(c)).k === F.t) && norm(c.nom).includes(norm(F.q.trim())))
     .sort((a, b) => F.s === 'nom' ? a.nom.localeCompare(b.nom, 'fr') : note(b) - note(a));
   $('#f-n').textContent = l.length > 1 ? `${l.length} personnages.` : l.length ? '1 personnage.' : 'Aucun personnage ne correspond : change les filtres.';
-  $('#f-l').innerHTML = l.map(c => `<div class="card" style="--c:${c.col}">${inner(c)}<span class="side">${tag(c)}<span class="num">${fr(note(c) / 10)}</span></span></div>`).join('');
+  $('#f-l').innerHTML = l.map(c => `<button class="card" style="--c:${c.col}" data-a="image" data-v="${esc(c.id)}">${inner(c)}<span class="side">${tag(c)}<span class="num">${fr(note(c) / 10)}</span></span></button>`).join('');
 }
 function ouvrir(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
+/* ---------- Images (gardées sur cet appareil, dans IndexedDB) ---------- */
+const base = new Promise((ok, non) => { try { const q = indexedDB.open('choc-images', 1); q.onupgradeneeded = () => q.result.createObjectStore('img'); q.onsuccess = () => ok(q.result); q.onerror = non; } catch (e) { non(e); } });
+base.catch(() => {});
+const store = async (mode, f) => { const b = await base; return new Promise((ok, non) => { const x = b.transaction('img', mode), q = f(x.objectStore('img')); x.oncomplete = () => ok(q.result); x.onerror = x.onabort = non; }); };
+function poser(id, blob) { if (IMG[id]) URL.revokeObjectURL(IMG[id]); if (blob) IMG[id] = URL.createObjectURL(blob); else delete IMG[id]; }
+async function chargerImages() {
+  try {
+    const ids = await store('readonly', s => s.getAllKeys()), bl = await store('readonly', s => s.getAll());
+    ids.forEach((id, i) => { if (byId[id]) poser(id, new Blob([bl[i]], { type: 'image/jpeg' })); });
+    if (ids.length && view === 'home') home();
+  } catch {}
+}
+async function reduire(f) {
+  const u = URL.createObjectURL(f);
+  try {
+    const im = new Image(); im.src = u; await im.decode();
+    const k = Math.min(1, 480 / Math.min(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+    cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+    const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height);
+    return await new Promise((ok, non) => cv.toBlob(b => b ? ok(b) : non(), 'image/jpeg', .84));
+  } finally { URL.revokeObjectURL(u); }
+}
+async function garder(id, f) {
+  const b = await reduire(f), oct = await b.arrayBuffer();
+  await store('readwrite', s => s.put(oct, id)); poser(id, b); navigator.storage?.persist?.().catch(() => {});
+}
+function image(id) {
+  const c = byId[id];
+  ouvrir(`<div class="set"><h2>${esc(c.nom)}</h2><div class="apercu">${carte(c, true)}</div><p id="i-m" role="status">L'image reste sur cet appareil.</p>
+  <label class="btn r fic">${IMG[id] ? "Changer l'image" : 'Choisir une image'}<input type="file" accept="image/*" id="i-f" data-id="${esc(id)}"></label>
+  ${IMG[id] ? `<button class="btn" data-a="sansImage" data-v="${esc(id)}">Retirer l'image</button>` : ''}<button class="btn" data-a="close">Fermer</button></div>`);
+}
+function images() {
+  ouvrir(`<div class="set"><h2>Ajouter des images</h2><p>Choisis plusieurs images d'un coup : chacune va au personnage dont elle porte le nom, par exemple « Son Goku.jpg » ou « goku.png ».</p><p>Tu peux aussi choisir un pack d'images, en un seul fichier.</p><p>Pour une seule image, ferme cette fenêtre et touche le personnage.</p><p id="i-m" role="status">${Object.keys(IMG).length} sur ${C.length} personnages ont une image.</p>
+  <label class="btn r fic">Choisir les images<input type="file" accept="image/*,.json,application/json" multiple id="i-l"></label><button class="btn" data-a="close">Fermer</button></div>`);
+}
+const plat = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
+function trouver(fichier) {
+  const n = plat(fichier.replace(/\.[^.]+$/, '').replace(/\(\d+\)$/, '')); if (!n) return null;
+  const exact = C.filter(c => plat(c.nom) === n); if (exact.length === 1) return exact[0];
+  const mot = C.filter(c => ` ${plat(c.nom)} `.includes(` ${n} `)); return mot.length === 1 ? mot[0] : null;
+}
+// Pack : un seul fichier JSON { img: { identifiant: image JPEG en base64 } }
+async function pack(f) {
+  const dire = t => { const m = $('#i-m'); if (m) m.textContent = t; };
+  let k = 0;
+  try {
+    const l = Object.entries(JSON.parse(await f.text()).img).filter(x => byId[x[0]]);
+    for (const [id, b] of l) {
+      const s = atob(b), o = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) o[i] = s.charCodeAt(i);
+      await store('readwrite', x => x.put(o.buffer, id)); poser(id, new Blob([o], { type: 'image/jpeg' })); dire(`${++k} sur ${l.length}…`);
+    }
+    navigator.storage?.persist?.().catch(() => {});
+    dire(`Pack chargé : ${k} images.`);
+  } catch { dire(k ? `Chargement arrêté après ${k} images. Réessaie avec le même pack.` : "Ce fichier n'est pas un pack d'images valide."); }
+  if (view === 'dex') liste();
+}
+async function lot(fs) {
+  let ok = 0; const non = [];
+  const p = fs.find(f => /\.json$/i.test(f.name));
+  if (p) return pack(p);
+  for (const f of fs) { const c = trouver(f.name); try { if (!c) throw 0; await garder(c.id, f); ok++; } catch { non.push(f.name); } const m = $('#i-m'); if (m) m.textContent = `${ok + non.length} sur ${fs.length}…`; }
+  if (view === 'dex') liste();
+  const m = $('#i-m'); if (m) m.textContent = `${ok} ${ok > 1 ? 'images ajoutées' : 'image ajoutée'}.${non.length ? ` Sans personnage reconnu ou illisibles : ${non.slice(0, 12).join(', ')}${non.length > 12 ? '…' : ''}` : ''}`;
+}
+
 /* ---------- Règles, réglages, scores ---------- */
 function aDeux() {
-  ouvrir(`<div class="set"><h2>Jouer à deux</h2><p>Vous choisissez chacun votre tour sur cet écran. Chacun a ses deux jokers.</p>
+  ouvrir(`<div class="set"><h2>Jouer à deux</h2><p>Vous choisissez chacun votre tour sur cet écran. Chacun peut relancer son tirage une fois.</p>
   <label for="o-nom" style="display:block">Joueur rouge<input class="fld" id="o-nom" maxlength="16" value="${esc(opt.nom)}"></label><label for="o-nom2" style="display:block">Joueur bleu<input class="fld" id="o-nom2" maxlength="16" value="${esc(opt.nom2)}"></label>
   <button class="btn big r" data-a="duoGo">Commencer</button><button class="btn" data-a="close">Annuler</button></div>`);
 }
 function regles() {
-  ouvrir(`<div class="set"><h2>Règles</h2><ol><li>À chaque tour, 5 personnages sont tirés au hasard parmi les ${C.length} du jeu. Tu en choisis 1, puis ton adversaire choisit dans son propre tirage.</li><li>Au bout de 5 tours, les équipes se battent : ton premier choix contre son premier, et ainsi de suite.</li><li>La meilleure moyenne de notes gagne la partie, même avec moins de duels gagnés.</li><li>Les tiers restent cachés pendant le choix. Une fois par partie, tu peux les voir, et une fois relancer ton tirage.</li></ol>
+  ouvrir(`<div class="set"><h2>Règles</h2><ol><li>À chaque tour, 5 personnages sont tirés au hasard parmi les ${C.length} du jeu. Tu en choisis 1, puis ton adversaire choisit dans son propre tirage.</li><li>Au bout de 5 tours, les équipes se battent : ton premier choix contre son premier, et ainsi de suite.</li><li>La meilleure moyenne de notes gagne la partie, même avec moins de duels gagnés.</li><li>Le tier d'un personnage se dévoile quand tu valides ton choix, et sa note pendant les duels. Une fois par partie, tu peux relancer ton tirage.</li></ol>
   <h3>Les ${TIERS.length} tiers</h3><div class="dist" style="margin:0">${TIERS.map((t, i) => `<div style="grid-template-columns:104px 1fr"><span class="tier" style="--tc:${t.c};--tt:${t.t || '#fff'}">${t.k}</span><span>${t.min} à ${i ? fr(TIERS[i - 1].min - .1) : 100}</span></div>`).join('')}</div><button class="btn r" data-a="close">Fermer</button></div>`);
 }
 function reglages() {
@@ -788,7 +1051,6 @@ function reglages() {
   ouvrir(`<div class="set"><h2>Réglages</h2><label for="o-nom" style="display:block">Ton pseudo<input class="fld" id="o-nom" maxlength="16" value="${esc(opt.nom)}"></label>
   ${ck('music', 'Musique')}${ck('sfx', 'Bruitages')}<label style="display:block" for="o-vol">Volume<input type="range" id="o-vol" min="0" max="100" value="${opt.vol}"></label>
   <div><p style="font-weight:600;margin-bottom:6px">Difficulté de l'IA</p>${seg('diff', DIFFS.map(d => d.n), opt.diff)}</div>
-  ${ck('tiers', 'Toujours afficher les tiers', 'Plus facile : les tiers se voient pendant le choix.')}
   <button class="btn r" data-a="close">Fermer</button></div>`);
 }
 function tableau() {
@@ -816,9 +1078,9 @@ const A = {
   diff(v, b) { opt.diff = +v; saveOpt(); document.querySelectorAll('[data-a=diff]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); },
   mute(v, b) { const on = muet(); opt.music = opt.sfx = on; saveOpt(); sonIcone(); },
   pick(v) { G.choix = v; save('partie', G); app.querySelectorAll('.pick').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); const b = app.querySelector('[data-a=valider]'); b.disabled = false; b.textContent = 'Prendre ' + byId[v].nom; },
-  valider, suite: valider,
-  indice() { G.jok[+(G.phase !== 'moi')].indice = false; G.vue = true; save('partie', G); selection(false); Son.play('joker'); },
-  relance() { G.jok[+(G.phase !== 'moi')].relance = false; G.choix = null; G.vue = false; tirer(); save('partie', G); selection(true); },
+  valider, suite: valider, image, images,
+  async sansImage(v) { try { await store('readwrite', s => s.delete(v)); poser(v); } catch {} image(v); liste(); },
+  relance() { G.jok[+(G.phase !== 'moi')].relance = false; G.choix = null; tirer(); save('partie', G); selection(true); },
   clear(v, b) { if (!sur(b, 'Confirmer : tout effacer')) return; scores = vide(); save('scores', scores); tableau(); toast('Scores effacés'); },
   async copy() {
     const l = R.A.map((x, i) => `${byId[x].nom} (${fr(note(byId[x]) / 10)}) contre ${byId[R.B[i]].nom} (${fr(note(byId[R.B[i]]) / 10)})`);
@@ -834,13 +1096,15 @@ document.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   const a = b.dataset.a;
-  if (!['indice', 'relance'].includes(a)) Son.play(a === 'pick' || a === 'valider' ? 'pick' : 'tap');
+  if (a !== 'relance') Son.play(a === 'pick' || a === 'valider' ? 'pick' : 'tap');
   A[a](b.dataset.v, b);
 });
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'f-q') { F.q = t.value; liste(); }
   if (/^f-[uts]$/.test(t.id)) { F[t.id[2]] = t.value; liste(); }
+  if (t.id === 'i-l' && t.files.length) lot([...t.files]);
+  if (t.id === 'i-f' && t.files[0]) garder(t.dataset.id, t.files[0]).then(() => { image(t.dataset.id); liste(); }, () => { const m = $('#i-m'); if (m) m.textContent = "Cette image n'a pas pu être lue ou enregistrée. Essaie un fichier JPG ou PNG."; });
   if (t.id === 'o-vol') { opt.vol = +t.value; saveOpt(); }
   if (t.id === 'o-nom2') { opt.nom2 = t.value.trim() || 'Joueur 2'; saveOpt(); }
   if (t.id === 'o-nom') { opt.nom = t.value.trim() || 'Joueur'; saveOpt(); }
@@ -851,6 +1115,7 @@ dlg.addEventListener('close', () => { if (view === 'jeu' && G) selection(false);
 
 Son.set(opt);
 home();
+chargerImages();
 }
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
