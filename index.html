@@ -949,7 +949,7 @@ function ouvrir(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dl
 
 /* ---------- Pack d'images privé ----------
    Le site ne contient aucune image : elles viennent d'un fichier chargé à la main et restent dans IndexedDB, sur l'appareil.
-   Accès : toucher 7 fois de suite le titre de l'accueil. */
+   Accès : Réglages, « Installer les images » (visible tant qu'aucune image n'est installée), ou 7 appuis sur le titre de l'accueil. */
 const base = new Promise((ok, non) => { try { const q = indexedDB.open('anime-battle-images', 1); q.onupgradeneeded = () => q.result.createObjectStore('img'); q.onsuccess = () => ok(q.result); q.onerror = non; } catch (e) { non(e); } });
 base.catch(() => {});
 const store = async (mode, f) => { const b = await base; return new Promise((ok, non) => { const x = b.transaction('img', mode), q = f(x.objectStore('img')); x.oncomplete = () => ok(q?.result); x.onerror = x.onabort = non; }); };
@@ -964,7 +964,7 @@ async function chargerImages() {
 function images() {
   const n = Object.keys(IMG).length;
   ouvrir(`<div class="set"><h2>Pack d'images</h2><p id="i-m" role="status">${n ? `${n} images sont installées sur cet appareil.` : "Choisis le fichier anime-battle-images.json. Les images restent sur cet appareil."}</p>
-  <label class="btn r fic">Choisir le pack<input type="file" id="i-l" accept=".json,application/json"></label>${n ? '<button class="btn" data-a="sansImages">Retirer les images</button>' : ''}<button class="btn" data-a="close">Fermer</button></div>`);
+  <label class="btn r fic">Choisir le pack<input type="file" id="i-l"></label>${n ? '<button class="btn" data-a="sansImages">Retirer les images</button>' : ''}<button class="btn" data-a="close">Fermer</button></div>`);
 }
 async function pack(f) {
   const dire = t => { const m = $('#i-m'); if (m) m.textContent = t; };
@@ -983,7 +983,7 @@ async function pack(f) {
   } catch { dire(k ? `Arrêté après ${k} images. Libère de la place, puis recommence avec le même pack.` : "Ce fichier n'est pas un pack d'images Anime Battle."); }
 }
 let coups = 0, dernier = 0;
-app.addEventListener('click', e => { if (e.target.id !== 'nom') return; const t = Date.now(); coups = t - dernier < 900 ? coups + 1 : 1; dernier = t; if (coups === 7) { coups = 0; images(); } });
+app.addEventListener('pointerup', e => { if (e.target.id !== 'nom') return; const t = Date.now(); coups = t - dernier < 3000 ? coups + 1 : 1; dernier = t; if (coups === 7) { coups = 0; setTimeout(images, 350); } });   // après le clic qui suit, pour qu'il ne ferme pas la fenêtre
 
 /* ---------- Règles, réglages, scores ---------- */
 function aDeux() {
@@ -1000,7 +1000,7 @@ function reglages() {
   ouvrir(`<div class="set"><h2>Réglages</h2><label for="o-nom" style="display:block">Ton pseudo<input class="fld" id="o-nom" maxlength="16" value="${esc(opt.nom)}"></label>
   ${ck('music', 'Musique')}${ck('sfx', 'Bruitages')}<label style="display:block" for="o-vol">Volume<input type="range" id="o-vol" min="0" max="100" value="${opt.vol}"></label>
   <div><p style="font-weight:600;margin-bottom:6px">Difficulté de l'IA</p>${seg('diff', DIFFS.map(d => d.n), opt.diff)}</div>
-  <button class="btn r" data-a="close">Fermer</button></div>`);
+  ${Object.keys(IMG).length ? '' : '<button class="btn y" data-a="images">Installer les images</button>'}<button class="btn r" data-a="close">Fermer</button></div>`);
 }
 function tableau() {
   Son.music('menu');
@@ -1028,7 +1028,7 @@ const A = {
   mute(v, b) { const on = muet(); opt.music = opt.sfx = on; saveOpt(); sonIcone(); },
   pick(v) { G.choix = v; save('partie', G); app.querySelectorAll('.pick').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); const b = app.querySelector('[data-a=valider]'); b.disabled = false; b.textContent = 'Prendre ' + byId[v].nom; },
   async sansImages(v, b) { if (!sur(b, 'Confirmer : tout retirer')) return; try { await store('readwrite', s => s.clear()); } catch {} for (const id in IMG) poser(id); images(); },
-  valider, suite: valider,
+  images, valider, suite: valider,
   relance() { G.jok[+(G.phase !== 'moi')].relance = false; G.choix = null; tirer(); save('partie', G); selection(true); },
   clear(v, b) { if (!sur(b, 'Confirmer : tout effacer')) return; scores = vide(); save('scores', scores); tableau(); toast('Scores effacés'); },
   async copy() {
