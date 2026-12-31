@@ -78,7 +78,7 @@ button{cursor:pointer;touch-action:manipulation}
 .ask{display:flex;gap:8px;align-items:center}.ask p{flex:1;font-weight:800;font-size:19px;line-height:1.15}.ask .btn{font-size:16px;min-height:44px;padding:4px 12px;box-shadow:3px 3px 0 var(--ink)}
 .hand{display:grid;gap:10px}
 .pick{flex-direction:row;width:100%;min-height:80px;transition:transform .12s}
-.pick .seal{width:84px;flex:none;aspect-ratio:auto;border:0;border-right:4px solid var(--ink);font-size:46px}
+.pick .seal{width:84px;flex:none;align-self:stretch;min-height:76px;aspect-ratio:auto;border:0;border-right:4px solid var(--ink);font-size:46px}
 .pick .t{align-content:center;padding-block:4px}.pick .tier{height:23px;font-size:15px}
 .pick[aria-pressed=true]{background:var(--soft);box-shadow:0 0 0 4px var(--side);transform:translateX(6px)}
 .pick.dim{opacity:.42}
@@ -86,7 +86,7 @@ button{cursor:pointer;touch-action:manipulation}
 @keyframes deal{from{transform:translateX(60px) rotate(2deg);opacity:0}}
 @media(min-width:760px){
 .hand{grid-template-columns:repeat(5,minmax(0,1fr))}
-.pick{flex-direction:column}.jeu .hand{margin-block:auto}.pick .seal{width:auto;aspect-ratio:1/1.6;border-right:0;border-bottom:4px solid var(--ink);font-size:clamp(60px,8vw,92px)}
+.pick{flex-direction:column}.jeu .hand{margin-block:auto}.pick .seal{width:100%;min-height:0;aspect-ratio:1/1.6;border-right:0;border-bottom:4px solid var(--ink);font-size:clamp(60px,8vw,92px)}
 .pick .t{padding:10px;align-content:start;min-height:112px}.pick[aria-pressed=true]{transform:translateY(-8px)}}
 .teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .team{border:3px solid var(--ink);background:var(--side);color:#fff;padding:6px 8px 8px}
